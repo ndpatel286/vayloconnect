@@ -673,5 +673,77 @@
     });
   })();
 </script>
+<!-- vc-sidebar -->
+<style>
+.vc-sb-btn{display:none;width:42px;height:42px;border:1px solid #dbe4ee;background:#fff;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
+.vc-sb-btn svg{width:22px;height:22px;stroke:#0b1d3a;stroke-width:2.2;fill:none;stroke-linecap:round}
+.vc-sb-btn:hover{border-color:#14b8a6}.vc-sb-btn:hover svg{stroke:#14b8a6}
+@media(max-width:1100px){.vc-sb-btn{display:inline-flex}}
+.vc-sb-overlay{position:fixed;inset:0;background:rgba(11,29,58,.45);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:190}
+.vc-sb-panel{position:fixed;top:0;right:0;height:100dvh;width:min(330px,88vw);background:#fff;z-index:200;transform:translateX(102%);transition:transform .28s ease;box-shadow:-16px 0 40px rgba(11,29,58,.18);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+html.vc-sb-open .vc-sb-panel{transform:translateX(0)}
+html.vc-sb-open .vc-sb-overlay{opacity:1;pointer-events:auto}
+html.vc-sb-open,html.vc-sb-open body{overflow:hidden}
+.vc-sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #e6edf5;position:sticky;top:0;background:#fff}
+.vc-sb-logo img{height:34px;width:auto;display:block}
+.vc-sb-close{width:38px;height:38px;border:1px solid #dbe4ee;background:#fff;border-radius:10px;font-size:19px;line-height:1;color:#0b1d3a;cursor:pointer}
+.vc-sb-close:hover{border-color:#14b8a6;color:#14b8a6}
+.vc-sb-nav{padding:14px 18px 22px;display:flex;flex-direction:column}
+.vc-sb-shop{display:block;text-align:center;background:#14b8a6;color:#fff;font-weight:700;text-decoration:none;padding:13px 16px;border-radius:12px;margin-bottom:8px}
+.vc-sb-shop:hover{background:#0d9488}
+.vc-sb-link{display:block;padding:11px 6px;color:#0b1d3a;text-decoration:none;font-weight:600;border-bottom:1px solid #f0f4f8}
+.vc-sb-link:hover{color:#0d9488}
+.vc-sb-lab{margin:18px 6px 4px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#64748b}
+.vc-sb-dest{display:block;padding:9px 6px;color:#334155;text-decoration:none;font-weight:550;border-bottom:1px solid #f0f4f8}
+.vc-sb-dest:hover{color:#0d9488}
+.vc-sb-note{margin:18px 6px 0;font-size:13.5px;line-height:1.55;color:#64748b}
+</style>
+<button type="button" class="vc-sb-btn" id="vcSbBtn" aria-label="Open menu" aria-expanded="false" aria-controls="vcSbPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="vc-sb-overlay" id="vcSbOverlay"></div>
+<aside class="vc-sb-panel" id="vcSbPanel" aria-hidden="true" aria-label="Site menu">
+  <div class="vc-sb-head"><span class="vc-sb-logo" id="vcSbLogo"></span><button type="button" class="vc-sb-close" id="vcSbClose" aria-label="Close menu">&#10005;</button></div>
+  <nav class="vc-sb-nav">
+    <a class="vc-sb-shop" href="https://shop.vayloconnect.com">Shop all plans</a>
+    <a class="vc-sb-link" href="https://vayloconnect.com/">Home</a>
+    <div class="vc-sb-lab">Explore</div>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/#destinations">Destinations</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/#coverage">Coverage</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/#how">How it works</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/#estimator">Data guide</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/#compat">Compatibility</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/#faq">FAQ</a>
+    <div class="vc-sb-lab">Popular destinations</div>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-usa/">USA</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-uk/">UK</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-europe/">Europe</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-france/">France</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-japan/">Japan</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-mexico/">Mexico</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-italy/">Italy</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-spain/">Spain</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-uae/">UAE</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-thailand/">Thailand</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-australia/">Australia</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-india/">India</a>
+    <a class="vc-sb-dest" href="https://vayloconnect.com/esim-canada/">Canada</a>
+    <p class="vc-sb-note">Every plan is data-only, delivered by QR code in minutes. Keep your home SIM in your phone for calls, texts and bank codes.</p>
+  </nav>
+</aside>
+<script>
+(function(){
+  var btn=document.getElementById('vcSbBtn'),panel=document.getElementById('vcSbPanel'),overlay=document.getElementById('vcSbOverlay'),closeBtn=document.getElementById('vcSbClose'),logoSlot=document.getElementById('vcSbLogo');
+  var host=document.querySelector('.topbar-in,.header-in,header .wrap,header');
+  if(host&&btn){host.appendChild(btn);}
+  var logoImg=document.querySelector('header .logo img,header a img');
+  if(logoImg&&logoSlot){logoSlot.appendChild(logoImg.cloneNode(false));}
+  function open(){document.documentElement.classList.add('vc-sb-open');btn.setAttribute('aria-expanded','true');panel.setAttribute('aria-hidden','false');}
+  function close(){document.documentElement.classList.remove('vc-sb-open');btn.setAttribute('aria-expanded','false');panel.setAttribute('aria-hidden','true');}
+  btn.addEventListener('click',open);closeBtn.addEventListener('click',close);overlay.addEventListener('click',close);
+  panel.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();}});
+})();
+</script>
+<!-- /vc-sidebar -->
+
 </body>
 </html>
