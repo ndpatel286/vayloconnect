@@ -663,6 +663,8 @@
     });
   })();
 </script>
+
+
 <!-- vc-sidebar -->
 <style>
 .vc-sb-btn{display:none;width:42px;height:42px;border:1px solid #dbe4ee;background:#fff;border-radius:12px;cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto;padding:0}
@@ -670,7 +672,7 @@
 .vc-sb-btn:hover{border-color:#14b8a6}.vc-sb-btn:hover svg{stroke:#14b8a6}
 @media(max-width:1100px){.vc-sb-btn{display:inline-flex}}
 .vc-sb-overlay{position:fixed;inset:0;background:rgba(11,29,58,.45);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:190}
-.vc-sb-panel{position:fixed;top:0;right:0;height:100dvh;width:min(330px,88vw);background:#fff;z-index:200;transform:translateX(102%);transition:transform .28s ease;box-shadow:-16px 0 40px rgba(11,29,58,.18);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
+.vc-sb-panel{position:fixed;top:0;left:0;height:100dvh;width:min(330px,88vw);background:#fff;z-index:200;transform:translateX(-102%);transition:transform .28s ease;box-shadow:16px 0 40px rgba(11,29,58,.18);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:flex;flex-direction:column}
 html.vc-sb-open .vc-sb-panel{transform:translateX(0)}
 html.vc-sb-open .vc-sb-overlay{opacity:1;pointer-events:auto}
 html.vc-sb-open,html.vc-sb-open body{overflow:hidden}
@@ -734,6 +736,5 @@ html.vc-sb-open,html.vc-sb-open body{overflow:hidden}
 })();
 </script>
 <!-- /vc-sidebar -->
-
 </body>
 </html>
